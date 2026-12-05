@@ -1,0 +1,26 @@
+date,category,amount,description
+2026-10-02,Food,250,Lunch
+2026-10-05,Travel,120,Bus pass
+2026-10-09,Rent,6000,October rent
+2026-10-14,Food,480,Dinner
+2026-10-20,Shopping,1500,Shirt
+2026-10-27,Bills,900,Electricity
+2026-11-01,Rent,6000,November rent
+2026-11-04,Food,300,Lunch
+2026-11-08,Travel,200,Auto
+2026-11-12,Food,550,Dinner
+2026-11-18,Shopping,2200,Shoes
+2026-11-25,Bills,950,Internet
+2026-12-01,Rent,6000,December rent
+2026-12-02,Food,260,Lunch
+2026-12-03,Travel,150,Bus
+2026-12-03,Food,260,Lunch
+2026-12-04,Food,700,Birthday treat
+2026-12-04,Shopping,1800,Headphones
+2026-12-05,Bills,400,Mobile recharge
+2026-12-06,Food,320,Snacks
+2026-13-45,Food,100,Bad date
+2026-12-07,Food,-50,Negative amount
+2026-12-07,,200,No category
+2026-12-08,Travel,abc,Bad amount
+2026-12-02,Food,260,Lunch
