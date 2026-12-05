@@ -1,61 +1,64 @@
-# SMS Spam Classifier with Model Comparison and Error Analysis
+# Personal Finance Analyzer
 
-Compares three machine learning models for detecting spam SMS, explains what
-drives the predictions, and analyses where the model fails, including on Tamil
-and Tanglish messages.
+A command-line expense tracker built with Python and SQLite. It imports expenses
+from CSV files with validation, tracks monthly budgets, runs SQL analytics, and
+saves charts and a summary report.
 
-## What this project does
-1. Trains Naive Bayes, Logistic Regression and Linear SVM on the same
-   train/test split (80/20, stratified) and compares them in one table
-2. Shows the top words that push a message towards spam or normal
-3. Shows the precision/recall trade-off as the decision threshold changes
-4. Saves the trained model with joblib
-5. Lists misclassified messages for error analysis (errors.csv, findings.txt)
-6. Tests the model on Tamil and Tanglish messages to show its limits
-
-## Dataset
-SMS Spam Collection (UCI):
-https://archive.ics.uci.edu/dataset/228/sms+spam+collection
-
-The dataset file is not included in this repository. Download it and save it
-as spam.csv in the project folder.
+## Features
+- Add, view and delete expenses (SQLite database)
+- Bulk CSV import that rejects invalid rows and detects duplicates, then reports
+  how many rows were skipped and why
+- Monthly budget limits per category, with a warning at 80% and an alert when over
+- SQL analytics: month-over-month change (window function LAG), top spending
+  categories, average daily spend
+- Charts saved as images (monthly trend and category breakdown)
+- Text summary report export
 
 ## Tech used
-Python, scikit-learn, pandas, numpy, joblib
+Python, SQLite, pandas, matplotlib
+
+## Project files
+- `main.py`: main menu with add, view and delete expense
+- `finance_upgrade.py`: CSV import, budgets, analytics, charts, report
+- `sample_expenses.csv`: sample data (the last 5 rows are deliberately invalid
+  to test validation)
 
 ## How to run
 1. Install Python 3.9 or newer.
-2. Install the libraries: python -m pip install pandas scikit-learn joblib
-3. Put spam.csv in this folder.
-4. Run: python spam_upgrade.py
+2. Install the libraries:
+   `python -m pip install pandas matplotlib`
+3. Run the program:
+   `python main.py`
+4. Choose `4` (Analytics), then `1` and enter `sample_expenses.csv`.
 
-## Results (held-out 20% test set)
+## Sample results
+Import result: 20 rows imported, 5 skipped (invalid date, empty category,
+bad amount, negative amount, duplicate).
 
-| Model | Accuracy | Precision | Recall | F1 |
-|---|---|---|---|---|
-| Naive Bayes | 0.9623 | 1.0000 | 0.7023 | 0.8251 |
-| Logistic Regression | 0.9787 | 0.9160 | 0.9160 | 0.9160 |
-| Linear SVM | 0.9836 | 0.9524 | 0.9160 | 0.9339 |
+| Month | Total | Change |
+|---|---|---|
+| 2026-10 | 9250 | - |
+| 2026-11 | 10200 | +10.3% |
+| 2026-12 | 9890 | -3.0% |
 
-The best model by F1 was Linear SVM (F1 = 0.9339).
+Average daily spend: 444.55
 
-Why not accuracy alone: only about 13% of messages are spam, so a model that
-predicts "normal" for everything would still score about 87% accuracy.
-Precision, recall and F1 show how well spam is actually detected.
 
-## Key findings
-- Words pushing a message towards spam: txt, call, text, reply, free, www, mobile, uk, to, chat
-- Words pushing a message towards normal: my, me, ok, that, at, gt, lt, da, its, yup
-- Raising the decision threshold gave fewer false alarms (higher precision) but
-  missed more spam (lower recall)
-- Full error analysis is in findings.txt
+## Screenshots
 
-## Limitations
-- Trained only on English SMS text, so it performs poorly on Tamil and Tanglish
-- The dataset is old and small, so newer scam styles may be missed
-- The model reads words only; it ignores links and phone-number patterns
+### 1. Monthly Expense Trend
+![Monthly Expense Trend](finance_monthly_trend.png)
 
-## Future work
-- Train on a larger dataset that includes Tamil and Tanglish messages
-- Add features for links and phone numbers
-- Build a small Streamlit app where users paste a message and get a prediction
+### 2. Category-wise Expense Breakdown
+![Category-wise Expenses](finance_category_breakdown.png)
+
+
+## What I learned
+- Writing SQL beyond basic CRUD: GROUP BY, date functions and window functions
+- Validating data before saving it
+- Using parameterised queries (?) to avoid SQL injection
+
+## Limitations and future work
+- Command-line only, with no web or mobile interface
+- Single user, with no login
+- Future work: a Streamlit dashboard and automatic expense categories
